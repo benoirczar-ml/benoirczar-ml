@@ -48,5 +48,5 @@ Final headline metrics:
 - Search Ranking (MSLR-WEB10K): learning-to-rank
 
 ## Contact
-- LinkedIn: **ADD_YOUR_LINKEDIN_URL**
+- LinkedIn: (https://www.linkedin.com/in/jarosław-kata-6186303b5/)
 - GitHub: [@benoirczar-ml](https://github.com/benoirczar-ml)
