@@ -2,6 +2,13 @@
 
 Machine Learning Engineer focused on applied AI systems: predictive maintenance, RUL prognostics, and recommender systems.
 
+## Table of Contents
+- [About Me](#about-me)
+- [Tech Stack](#tech-stack)
+- [Featured Projects](#featured-projects)
+- [Portfolio Roadmap (Planned Next Builds)](#portfolio-roadmap-planned-next-builds)
+- [Contact](#contact)
+
 ## About Me
 - I build end-to-end ML pipelines: data -> modeling -> evaluation -> inference -> reproducibility.
 - I optimize for practical metrics, not only leaderboard metrics (tail errors, false alarms, lead-time, stability).
