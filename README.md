@@ -23,10 +23,16 @@ Linux tuning for my Acer Nitro 16 (Ryzen 7840HS + RTX 4060), every change measur
 - ryzenadj CPU caps so the CPU doesn't cook the shared heatsink, one power-mode switch for CPU + GPU (systemd),
 - workaround for an nvidia-powerd bug, own CUDA benchmark.
 
+### [local-llm-workbench](https://github.com/benoirczar-ml/local-llm-workbench)
+A fully local Claude-Code-style agent on a laptop GPU: llama.cpp models, opencode agent with a strict "inspect -> change -> verify" loop, MCP tools (Playwright browser, web search). Plus a small eval with automatically checked tasks (logic, code with hidden tests, tool calling) across 7 local models, and honest notes on what it does and does not tell you.
+
 ### Websites for small businesses
 Fast, accessible, locally optimized sites built in my own workshop: Astro / Next.js templates, automated Lighthouse audits and separate AI agents for design, SEO, quality and security.
 
 ## Earlier: applied ML
+
+### [MovieLens](https://github.com/benoirczar-ml/MovieLens)
+End-to-end recommender on MovieLens 25M: ALS / Two-Tower + FAISS retrieval -> XGBoost/LightGBM ranking, full-catalog temporal leave-last holdout. Best ensemble Recall@20 `0.179`, NDCG@20 `0.075` (+31% Recall vs ALS baseline); fast GPU profile runs the full pipeline in `134 s`.
 
 ### [MolHIV](https://github.com/benoirczar-ml/MolHIV)
 Graph classification on `ogbg-molhiv` (PyTorch Geometric). Compared GraphMLP, GIN/GINE, GINv2 + Virtual Node; `N=10` seeds: `0.763 ± 0.023` test ROC-AUC, ensemble `0.795`.
