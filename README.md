@@ -1,96 +1,53 @@
-# benoirczar-ml
+# Jarosław Kata
 
-Applied ML portfolio focused on graph ML, predictive maintenance, and practical Python systems.
+Linux, servers and AI-driven automation · websites (Astro, SEO, accessibility) · applied ML.
+Based in Poland, open to **remote** work (junior/mid: Linux admin, DevOps, automation, AI-assisted web development).
 
-## About
+## How I work
 
-I build AI-assisted technical projects end to end: experiment setup, training, evaluation, result tracking, and reproducible repo structure.
+I use AI every day as a tool, not as autopilot: coding agents (Claude Code, opencode), local models on llama.cpp, my own MCP servers.
+I define the problem, pick the direction, run and measure things on my own hardware, and decide the next step. What goes public here is work I can explain and defend.
 
-My strongest public work is around:
-- graph ML on OGB benchmarks,
-- predictive maintenance and RUL,
-- practical Python/Linux tooling when there is a real problem to solve.
+Typical loop: `problem -> baseline -> measure -> change one thing -> measure again -> write it down`
 
-## My Role And Workflow
+## Now
 
-I use coding agents as implementation accelerators, not as autopilot.
+### WebMeter: [webmeter.pl](https://webmeter.pl)
+Free website & online shop audit: technical SEO, visibility in AI chats (llms.txt, AI bots, JSON-LD), security & GDPR (headers, SSL, SPF/DMARC, trackers before consent), accessibility (WCAG), local SEO and performance.
+Built from scratch: Astro front end, Node.js/TypeScript API + scanning worker, Caddy + Docker Compose on my own hardened OVH VPS, Lighthouse checks before every deploy. *Public code coming soon.*
 
-In these projects my role is to:
-- define the problem and target metric,
-- choose the direction of experiments,
-- run training and evaluation locally,
-- compare runs, inspect failures, and decide next iterations,
-- keep repos reproducible and readable enough to revisit later,
-- publish only work that I can explain and defend.
+### [nitro16-tuning](https://github.com/benoirczar-ml/nitro16-tuning)
+Linux tuning for my Acer Nitro 16 (Ryzen 7840HS + RTX 4060), every change measured:
+- GPU undervolt via V/F offset + clock lock (NVML): **2700 MHz instead of 2490, 6 °C cooler**, local LLM generation **+20%**,
+- full-rate tensor cores (signed kernel module, Secure Boot on): **TF32 ×1.93, FP8 ×1.92, BF16 ×1.85**,
+- ryzenadj CPU caps so the CPU doesn't cook the shared heatsink, one power-mode switch for CPU + GPU (systemd),
+- workaround for an nvidia-powerd bug, own CUDA benchmark.
 
-Typical workflow:
-`idea -> baseline -> run tracking -> error analysis -> next iteration -> final summary`
+### Websites for small businesses
+Fast, accessible, locally optimized sites built in my own workshop: Astro / Next.js templates, automated Lighthouse audits and separate AI agents for design, SEO, quality and security.
 
-This means the code is often AI-assisted, but the project direction, experiment decisions, triage, and final result ownership are mine.
+## Earlier: applied ML
 
-## Featured Public Projects
+### [MolHIV](https://github.com/benoirczar-ml/MolHIV)
+Graph classification on `ogbg-molhiv` (PyTorch Geometric). Compared GraphMLP, GIN/GINE, GINv2 + Virtual Node; `N=10` seeds: `0.763 ± 0.023` test ROC-AUC, ensemble `0.795`.
 
-### MolHIV
-Repository: [MolHIV](https://github.com/benoirczar-ml/MolHIV)
+### [RUL](https://github.com/benoirczar-ml/RUL)
+Remaining Useful Life on NASA C-MAPSS. Macro RMSE `46.2 -> 17.0` (-63%) through leakage fixes, causal features and FD-specific specialists. Still open: `FD004` is the bottleneck.
 
-Reproducible graph classification project on `ogbg-molhiv` using PyTorch Geometric.
+### [metro3](https://github.com/benoirczar-ml/metro3)
+Predictive maintenance / early fault warning: event recall `4/4`, `1.9` false alerts/day, median lead time `589 min`. CLI pipeline, tests, MLflow.
 
-Highlights:
-- official metric: ROC-AUC,
-- compared GraphMLP, GIN/GINE, and GINv2 + Virtual Node variants,
-- tracked seed variability and checkpoint selection by validation ROC-AUC,
-- final `N=10` seed batch: `0.762974 +- 0.022686` test ROC-AUC at best-valid,
-- ensemble of the same checkpoints: `0.795141` test ROC-AUC.
+### [acer-nitro16-linuwu-fan-curve](https://github.com/benoirczar-ml/acer-nitro16-linuwu-fan-curve)
+Custom fan-curve daemon for Acer Nitro 16 on Linux (Linuwu-Sense driver), asymmetric response to keep noise down.
 
-This repo is a good example of how I work under local hardware constraints and still build a structured experiment pipeline.
+## Stack
 
-### RUL
-Repository: [RUL](https://github.com/benoirczar-ml/RUL)
-
-Remaining Useful Life forecasting on NASA C-MAPSS.
-
-Highlights:
-- macro RMSE improved from `46.2155` to `17.0443`,
-- work focused on leakage fixes, causal features, domain shift, and specialist blending,
-- current best system uses a global branch plus FD-specific specialists.
-
-Status:
-- strong engineering progress demonstrated,
-- project still open, with `FD004` remaining the main bottleneck.
-
-### metro3
-Repository: [metro3](https://github.com/benoirczar-ml/metro3)
-
-Recruitment-style predictive maintenance project for early fault warning.
-
-Highlights:
-- event recall: `4/4 (100%)`,
-- false alerts/day reduced to `1.925`,
-- median lead time: `588.9 min`,
-- includes CLI pipeline, tests, MLflow tracking, and explicit alert policy tuning.
-
-### acer-nitro16-linuwu-fan-curve
-Repository: [acer-nitro16-linuwu-fan-curve](https://github.com/benoirczar-ml/acer-nitro16-linuwu-fan-curve)
-
-Small but practical Linux project: custom fan-curve controller for Acer Nitro 16 on Linux using the Linuwu-Sense driver.
-
-This repo is here on purpose. It shows that I also work comfortably outside pure ML when the task is concrete and system-level.
-
-## What A Recruiter Will Find Here
-
-- practical, experiment-driven ML work rather than tutorial projects,
-- AI-assisted implementation with human ownership of scope and decisions,
-- repositories with metrics, run summaries, and reproducible commands,
-- a portfolio that is still growing, but already shows real iteration and debugging work.
-
-## Tech Stack
-
-- Python
-- PyTorch, PyTorch Geometric, scikit-learn, XGBoost, LightGBM
-- RAPIDS (`cuDF`, `cuML`), pandas, polars, FAISS, `implicit`
-- MLflow, pytest, Git/GitHub, CLI-first project structure
+- **Linux & infra:** Ubuntu, bash, systemd, Docker, Caddy, DNS, SSH/firewall hardening, OVH, AWS, Cloudflare
+- **AI:** Claude Code, opencode, llama.cpp, MCP, local LLM benchmarking, CUDA
+- **Web:** Astro, Next.js, TypeScript, Node.js, SEO, WCAG, Lighthouse
+- **ML:** Python, PyTorch, PyTorch Geometric, scikit-learn, XGBoost, LightGBM, MLflow, pytest
 
 ## Contact
 
-- LinkedIn: [jaroslaw-kata](https://www.linkedin.com/in/jaros%C5%82aw-kata-6186303b5/)
-- GitHub: [@benoirczar-ml](https://github.com/benoirczar-ml)
+- LinkedIn: [jaroslaw-kata](https://www.linkedin.com/in/jaroslaw-kata/)
+- Written contact works best for me, feel free to message.
