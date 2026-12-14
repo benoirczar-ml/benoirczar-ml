@@ -12,10 +12,6 @@ Typical loop: `problem -> baseline -> measure -> change one thing -> measure aga
 
 ## Now
 
-### [WebMeter](https://github.com/benoirczar-ml/webmeter): [webmeter.pl](https://webmeter.pl)
-Free website & online shop audit: technical SEO, visibility in AI chats (llms.txt, AI bots, JSON-LD), security & GDPR (headers, SSL, SPF/DMARC, trackers before consent), accessibility (WCAG), local SEO and performance.
-Also detects WordPress core/plugin/theme versions against Wordfence vulnerability data and checks online shops for legal basics (terms, returns, VAT ID, Omnibus pricing).
-Built from scratch: Astro front end, Fastify API, pg-boss queue on PostgreSQL, headless Chromium scanner isolated in its own Docker network with an SSRF firewall, Caddy, hardened OVH VPS, GDPR processing register in the repo.
 
 ### [nitro16-tuning](https://github.com/benoirczar-ml/nitro16-tuning)
 Linux tuning for my Acer Nitro 16 (Ryzen 7840HS + RTX 4060), every change measured:
