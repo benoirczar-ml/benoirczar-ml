@@ -12,6 +12,12 @@ Typical loop: `problem -> baseline -> measure -> change one thing -> measure aga
 
 ## Now
 
+### [galaxy-s10-shannon-modem-aarch64-nura](https://github.com/benoirczar-ml/galaxy-s10-shannon-modem-aarch64-nura)
+Bringing up the Samsung Shannon (S5000AP) modem of a Galaxy S10 (Exynos 9820) on mainline Linux / Nura (formerly postmarketOS), from scratch by reverse engineering, with no vendor code or blobs in the repo:
+- own kernel modules: mailbox, shared memory, CP boot, SIPC5/SBD link layer, packet processor and `rmnet` network devices,
+- userspace daemon that speaks Samsung IPC to the modem and emulates an AT port, so stock **ModemManager / NetworkManager / GNOME** just work,
+- working: network registration on LTE, signal, **SMS, USSD, call control, LTE data**; still missing: call audio (needs an ABOX DSP driver),
+- safety first: the real EFS partition is never written, everything runs against a sandbox copy.
 
 ### [nitro16-tuning](https://github.com/benoirczar-ml/nitro16-tuning)
 Linux tuning for my Acer Nitro 16 (Ryzen 7840HS + RTX 4060), every change measured:
@@ -45,6 +51,7 @@ Custom fan-curve daemon for Acer Nitro 16 on Linux (Linuwu-Sense driver), asymme
 
 ## Stack
 
+- **Embedded & RE:** Linux kernel modules, device tree, ARM64 disassembly (capstone), protocol reverse engineering, ModemManager
 - **Linux & infra:** Ubuntu, bash, systemd, Docker, Caddy, DNS, SSH/firewall hardening, OVH, AWS, Cloudflare
 - **AI:** Claude Code, opencode, llama.cpp, MCP, local LLM benchmarking, CUDA
 - **Web:** Astro, Next.js, TypeScript, Node.js, SEO, WCAG, Lighthouse
